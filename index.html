@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Universe</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <button class="hamburger-menu" onclick="toggleSideMenu()">☰</button>
+        <h1>Our Love Universe</h1>
+        <nav>
+            <button onclick="showSection('dashboard')">🏠 Home</button>
+            <button onclick="showSection('countdown')">⏳ Countdown</button>
+            <button onclick="showSection('memories')">📸 Memories</button>
+            <button onclick="showSection('letters')">💌 Love Letters</button>
+            <button onclick="showSection('voice')">🎙️ Voice Notes</button>
+            <button onclick="showSection('virtual')">🤗 Virtual Love</button>
+            <button onclick="showSection('jar')">💖 Love jar</button>
+            <button onclick="logout()" style="background: var(--dark-pink);">🚪 Logout</button>
+        </nav>
+    </header>
+
+    <!-- Side Menu -->
+    <div class="side-menu" id="sideMenu">
+        <div class="side-menu-header">
+            <h3>💕 Our Menu</h3>
+            <button class="close-menu" onclick="toggleSideMenu()">✕</button>
+        </div>
+        <nav class="side-nav">
+            <button onclick="showSection('dashboard'); toggleSideMenu();">
+                <span class="menu-icon">🏠</span>
+                <span class="menu-text">Home</span>
+            </button>
+            <button onclick="showSection('countdown'); toggleSideMenu();">
+                <span class="menu-icon">⏳</span>
+                <span class="menu-text">Countdown</span>
+            </button>
+            <button onclick="showSection('memories'); toggleSideMenu();">
+                <span class="menu-icon">📸</span>
+                <span class="menu-text">Memories</span>
+            </button>
+            <button onclick="showSection('letters'); toggleSideMenu();">
+                <span class="menu-icon">💌</span>
+                <span class="menu-text">Love Letters</span>
+            </button>
+            <button onclick="showSection('voice'); toggleSideMenu();">
+                <span class="menu-icon">🎙️</span>
+                <span class="menu-text">Voice Notes</span>
+            </button>
+            <button onclick="showSection('virtual'); toggleSideMenu();">
+                <span class="menu-icon">🤗</span>
+                <span class="menu-text">Virtual Love</span>
+            </button>
+            <button onclick="showSection('jar'); toggleSideMenu();">
+                <span class="menu-icon">💖</span>
+                <span class="menu-text">Love Jar</span>
+            </button>
+            <button onclick="showSection('mood'); toggleSideMenu();">
+                <span class="menu-icon">😊</span>
+                <span class="menu-text">Mood Tracker</span>
+            </button>
+            <button onclick="showSection('reminders'); toggleSideMenu();">
+                <span class="menu-icon">🔔</span>
+                <span class="menu-text">Love Reminders</span>
+            </button>
+            <button onclick="showSection('goals'); toggleSideMenu();">
+                <span class="menu-icon">🎯</span>
+                <span class="menu-text">Relationship Goals</span>
+            </button>
+            <button onclick="showSection('playlist'); toggleSideMenu();">
+                <span class="menu-icon">🎵</span>
+                <span class="menu-text">Our Playlist</span>
+            </button>
+            <button onclick="logout(); toggleSideMenu();" class="logout-btn">
+                <span class="menu-icon">🚪</span>
+                <span class="menu-text">Logout</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Side Menu Overlay -->
+    <div class="side-menu-overlay" id="sideMenuOverlay" onclick="toggleSideMenu()"></div>
+
+    <main>
+        <section id="login" class="active">
+            <h2>Welcome to Our Private Universe</h2>
+            <div class="login-scene">
+                <div class="couple-animation">
+                    <div class="partner-avatar" id="login-partner1">👩‍❤️‍👨</div>
+                    <div class="partner-avatar" id="login-partner2">👨‍❤️‍👩</div>
+                </div>
+                <div class="login-container">
+                    <div class="partner-login">
+                        <h3>Login as Rahul</h3>
+                        <input type="email" id="email1" placeholder="Email" required>
+                        <input type="password" id="password1" placeholder="Password" required>
+                        <button onclick="firebaseLogin(1)">Login as Rahul</button>
+                    </div>
+                    <div class="partner-login">
+                        <h3>Login as Ramiyaa</h3>
+                        <input type="email" id="email2" placeholder="Email" required>
+                        <input type="password" id="password2" placeholder="Password" required>
+                        <button onclick="firebaseLogin(2)">Login as Ramiyaa</button>
+                    </div>
+                </div>
+                <button onclick="showRegister()">Create Account</button>
+            </div>
+            <p class="login-note">💕 Each partner can login with their own account to access your shared romantic universe 💕</p>
+        </section>
+
+        <section id="register">
+            <h2>Create Your Love Universe Account</h2>
+            <div class="login-scene">
+                <div class="couple-animation">
+                    <div class="partner-avatar" id="register-partner1">👩‍❤️‍👨</div>
+                    <div class="partner-avatar" id="register-partner2">👨‍❤️‍👩</div>
+                </div>
+                <div class="login-container">
+                    <div class="single-login">
+                        <h3>Join Our Private Universe</h3>
+                        <input type="email" id="register-email" placeholder="Email" required>
+                        <input type="password" id="register-password" placeholder="Password" required>
+                        <input type="password" id="confirm-password" placeholder="Confirm Password" required>
+                        <button onclick="firebaseRegister()">Create Account</button>
+                        <button onclick="showSection('login')">Back to Login</button>
+                    </div>
+                </div>
+            </div>
+            <p class="login-note">💕 Create your account to start building your romantic universe together 💕</p>
+        </section>
+
+        <section id="dashboard">
+            <h2>Welcome to Our Private Universe</h2>
+            <div id="current-partner-display" class="partner-display"></div>
+            <div class="couple-info">
+                <input type="text" id="partner1" placeholder="Partner 1 Name" value="Partner 1">
+                <span>&hearts;</span>
+                <input type="text" id="partner2" placeholder="Partner 2 Name" value="Partner 2">
+            </div>
+            <div class="partner-link">
+                <label>Partner's Email: <input type="email" id="partner-email" placeholder="partner@example.com"></label>
+                <button onclick="linkPartner()">Link Partner</button>
+            </div>
+            <div class="anniversary">
+                <label>Our First Meeting Day: <input type="date" id="anniversary-date"></label>
+                <p>Days Together: <span id="days-together">0</span></p>
+            </div>
+            <div class="quote">
+                <p id="daily-quote">"Love is not about how many days, but how much you love each day."</p>
+            </div>
+            <div class="love-meter-container">
+                <h3>Our Love Meter 💖</h3>
+                <div class="love-meter">
+                    <div id="love-meter-fill" class="love-meter-fill"></div>
+                </div>
+                <p class="love-meter-text">Growing stronger every day together!</p>
+            </div>
+        </section>
+
+        <section id="countdown">
+            <h2>Next Meeting Countdown</h2>
+            <div class="countdown-container">
+                <div class="countdown-input">
+                    <label>Meeting Date & Time:</label>
+                    <input type="datetime-local" id="meeting-date">
+                </div>
+                <div class="countdown-display">
+                    <div class="countdown-unit">
+                        <div class="countdown-number" id="days">00</div>
+                        <div class="countdown-label">Days</div>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-unit">
+                        <div class="countdown-number" id="hours">00</div>
+                        <div class="countdown-label">Hours</div>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-unit">
+                        <div class="countdown-number" id="minutes">00</div>
+                        <div class="countdown-label">Minutes</div>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-unit">
+                        <div class="countdown-number" id="seconds">00</div>
+                        <div class="countdown-label">Seconds</div>
+                    </div>
+                </div>
+                <div class="countdown-note">
+                    <label>Meeting Note:</label>
+                    <textarea id="meeting-note" placeholder="Why we're excited..."></textarea>
+                </div>
+            </div>
+        </section>
+
+        <section id="memories">
+            <h2>Our Memory Wall</h2>
+            <input type="file" id="photo-upload" accept="image/*" multiple>
+            <div id="photo-gallery"></div>
+        </section>
+
+        <section id="letters">
+            <h2>Love Letters</h2>
+            <textarea id="letter-content" placeholder="Write your love letter..."></textarea>
+            <button onclick="saveLetter()">Save Letter</button>
+            <div id="letters-list"></div>
+        </section>
+
+        <section id="voice">
+            <h2>Voice Notes</h2>
+            <button id="record-btn">🎙️ Record</button>
+            <button id="stop-btn" disabled>⏹️ Stop</button>
+            <div id="voice-list"></div>
+        </section>
+
+        <section id="virtual">
+            <h2>Virtual Affection</h2>
+            <div class="avatars">
+                <div class="avatar" id="avatar1">👩‍❤️‍👨</div>
+                <div class="avatar" id="avatar2">👨‍❤️‍👩</div>
+            </div>
+            <div class="affection-buttons">
+                <button onclick="sendHug()">🤗 Send Hug</button>
+                <button onclick="sendKiss()">💋 Send Kiss</button>
+            </div>
+            <div id="affection-display"></div>
+        </section>
+
+        <section id="jar">
+            <h2>Love Jar</h2>
+            <p>Daily Prompt: <span id="daily-prompt">"What made you smile today?"</span></p>
+            <textarea id="jar-note" placeholder="Drop a note..."></textarea>
+            <button onclick="addToJar()">Add to Jar</button>
+            <div id="jar-contents"></div>
+        </section>
+
+        <section id="mood">
+            <h2>Mood Tracker 💭</h2>
+            <div class="mood-tracker">
+                <h3>How are you feeling today?</h3>
+                <div class="mood-buttons">
+                    <button onclick="setMood('😊')">😊 Happy</button>
+                    <button onclick="setMood('😍')">😍 Loved</button>
+                    <button onclick="setMood('😴')">😴 Tired</button>
+                    <button onclick="setMood('😢')">😢 Sad</button>
+                    <button onclick="setMood('😡')">😡 Angry</button>
+                    <button onclick="setMood('🤔')">🤔 Thoughtful</button>
+                </div>
+                <div class="mood-note">
+                    <textarea id="mood-note" placeholder="What's on your mind? (Optional)"></textarea>
+                    <button onclick="saveMood()">Save Mood</button>
+                </div>
+                <div id="mood-history"></div>
+            </div>
+        </section>
+
+        <section id="reminders">
+            <h2>Love Reminders 🔔</h2>
+            <div class="reminder-form">
+                <input type="text" id="reminder-title" placeholder="Reminder title">
+                <input type="datetime-local" id="reminder-time">
+                <textarea id="reminder-message" placeholder="Personal message"></textarea>
+                <button onclick="addReminder()">Add Reminder</button>
+            </div>
+            <div id="reminders-list"></div>
+        </section>
+
+        <section id="goals">
+            <h2>Relationship Goals 🎯</h2>
+            <div class="goals-form">
+                <input type="text" id="goal-title" placeholder="Goal title">
+                <textarea id="goal-description" placeholder="Goal description"></textarea>
+                <input type="date" id="goal-deadline">
+                <button onclick="addGoal()">Add Goal</button>
+            </div>
+            <div id="goals-list"></div>
+        </section>
+
+        <section id="playlist">
+            <h2>Our Playlist 🎵</h2>
+            <div class="playlist-form">
+                <input type="text" id="song-title" placeholder="Song title">
+                <input type="text" id="song-artist" placeholder="Artist">
+                <input type="url" id="song-url" placeholder="YouTube URL (optional)">
+                <button onclick="addSong()">Add Song</button>
+            </div>
+            <div id="playlist-container"></div>
+        </section>
+    </main>
+
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav show">
+        <button onclick="showSection('dashboard')" class="active">
+            🏠<br>Home
+        </button>
+        <button onclick="showSection('countdown')">
+            ⏳<br>Countdown
+        </button>
+        <button onclick="showSection('memories')">
+            📸<br>Memories
+        </button>
+        <button onclick="showSection('letters')">
+            💌<br>Letters
+        </button>
+        <button onclick="showSection('voice')">
+            🎙️<br>Voice
+        </button>
+        <button onclick="showSection('virtual')">
+            🤗<br>Love
+        </button>
+        <button onclick="showSection('jar')">
+            💖<br>Jar
+        </button>
+    </nav>
+
+    <!-- Floating Action Button for Quick Love Note -->
+    <button class="fab" onclick="showSection('jar')" title="Quick Love Note">
+        💝
+    </button>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
